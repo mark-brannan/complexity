@@ -21,7 +21,7 @@ jobs:
   # the walkthrough's exercises are holes on purpose.
   lean:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 2
     steps:
       - uses: actions/checkout@v7
         with:
