@@ -1,0 +1,5 @@
+name = "walkthrough"
+defaultTargets = ["Walkthrough"]
+
+[[lean_lib]]
+name = "Walkthrough"
