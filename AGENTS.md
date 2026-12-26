@@ -1,0 +1,20 @@
+# AGENTS.md
+
+Complexity theory in Lean 4. So far, one package: `walkthrough/`, a first tour
+of Lean that ends at Boolean circuits.
+
+## Commands
+
+```bash
+cd walkthrough && lake build   # checks every proof
+```
+
+`walkthrough/lean-toolchain` pins the Lean version; `elan` installs it on the
+first build.
+
+## Rules
+
+- The `sorry`s in `walkthrough/Walkthrough.lean` are exercises for a person to
+  solve. Leave them open unless asked.
+- A new Lake package gets its own build in `.github/workflows/ci.yml`.
+- Every change lands by PR, titled `area: summary`.

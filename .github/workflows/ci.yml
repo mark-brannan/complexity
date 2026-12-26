@@ -1,0 +1,54 @@
+name: CI
+
+# Every gating job fans into `ci-gate`, so the ruleset requires one context:
+# `ci-gate / gate`. Add a job here, then add it to the gate's `needs`.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  # `lake build` checks every proof. A `sorry` is a warning, not a failure:
+  # the walkthrough's exercises are holes on purpose.
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: walkthrough
+
+  # Refuses to call an empty PR green.
+  nonempty:
+    permissions:
+      contents: read
+    uses: mark-brannan/.github/.github/workflows/nonempty-diff.yml@main
+
+  # `area: summary`: this repo doesn't release, so titles carry no type.
+  pr-title:
+    permissions:
+      pull-requests: read
+    uses: mark-brannan/.github/.github/workflows/pr-title.yml@main
+    with:
+      conventional: false
+
+  # The single required status check, reported as "ci-gate / gate".
+  ci-gate:
+    needs: [lean, nonempty, pr-title]
+    if: always()
+    permissions: {}
+    uses: mark-brannan/.github/.github/workflows/ci-gate.yml@main
+    with:
+      results: ${{ toJSON(needs) }}
