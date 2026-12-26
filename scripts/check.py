@@ -5,9 +5,11 @@ Usage: scripts/check.py [--lake-check] [package ...]
        (default: all packages; the root one is `complexity`)
 
 For each package, in order:
-  build    lake build
+  build    lake build; fails on an `example` resting on `sorry`, which declares
+           nothing for the next step to see
   axioms   every declaration rests on Lean's three standard axioms only; one that
-           rests on `sorry` must be listed in known-sorries.txt
+           rests on `sorry` must be listed in known-sorries.txt. Every .lean file
+           of the library must be imported by it, or it would go unchecked
   listed   comparator.json, where Refuto reads its targets, names every theorem
   kernel   `leanchecker` replays the package's own modules through Lean's kernel
   refuto   mechanical search for contradictory hypotheses and, for an open
@@ -23,6 +25,7 @@ on disk). Refuto's run records stay in ~/.cache/complexity-checks.
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -64,7 +67,12 @@ def build(where):
     if '"mathlib"' in (where / "lakefile.toml").read_text() and not (
             mathlib / ".lake/build/lib/lean/Mathlib.olean").exists():
         must(["lake", "exe", "cache", "get"], where)
-    must(["lake", "build"], where)
+    out = must(["lake", "build"], where)
+    warned = r"^warning: (.+?):(\d+):(\d+): declaration uses .sorry."
+    for path, line, col in re.findall(warned, out, re.M):
+        source = (where / path).read_text().splitlines()[int(line) - 1]
+        if source[int(col):].startswith("example"):
+            raise Failed(f"{path}:{line} is an `example` resting on sorry")
     return "ok"
 
 
@@ -76,6 +84,10 @@ def audit(where, lib):
     axioms = {(r[1], r[2]) for r in rows if r[0] == "axiom"}
     if not modules:
         raise Failed(f"found no modules in {lib}")
+    files = {".".join(f.relative_to(where).with_suffix("").parts)
+             for f in (where / lib).rglob("*.lean")}
+    if unimported := sorted(files - set(modules)):
+        raise Failed(f"not imported by {lib}, so not checked: {', '.join(unimported)}")
     return modules, theorems, axioms
 
 
