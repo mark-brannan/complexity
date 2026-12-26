@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Walkthrough",
+  "solution_module": "Walkthrough",
+  "theorem_names": [
+    "double_three",
+    "double_eq",
+    "ex1",
+    "ex2",
+    "ex3",
+    "xorCircuit_correct"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

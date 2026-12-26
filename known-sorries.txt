@@ -1,0 +1,5 @@
+# Theorems allowed to rest on `sorry`, one per line: <package> <theorem>.
+# scripts/check.py prints these on every run and fails on any other.
+walkthrough ex1
+walkthrough ex2
+walkthrough ex3

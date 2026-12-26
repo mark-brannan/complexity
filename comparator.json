@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Complexity",
+  "solution_module": "Complexity",
+  "theorem_names": ["Complexity.card_boolean_functions"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
