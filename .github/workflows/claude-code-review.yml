@@ -7,11 +7,15 @@ name: Claude PR Review
 
 on:
   pull_request:
-    types: [opened, synchronize, ready_for_review]
-  # A claude[bot] comment starts only the fixer, so an [easy] finding lands within minutes.
+    types: [opened, synchronize, reopened, ready_for_review]
+  # A new review thread, review or top-level comment starts only the shared
+  # workflow's fixer, which works the finding in minutes; the shared workflow
+  # says whose it takes.
   pull_request_review_comment:
     types: [created]
-  issue_comment:
+  pull_request_review:
+    types: [submitted]
+  issue_comment: # zizmor: ignore[dangerous-triggers] the job's if passes only a person the repository names; the shared workflow checks write access and refuses a fork's pull request before it acts
     types: [created]
 
 # The called workflow asks for exactly these; a caller may grant no less.
@@ -23,11 +27,19 @@ permissions:
 
 jobs:
   review:
-    # Any other comment is one skipped job here, not a run with every job skipped.
+    # Comment and review events reach the shared workflow, and its secrets, only
+    # from a person the repository names or a review bot it uses, and a review's
+    # only on this repository's own pull requests. Any other is one skipped job.
     if: >-
       github.event_name == 'pull_request' ||
-      (github.event.comment.user.login == 'claude[bot]' &&
-       (github.event_name == 'pull_request_review_comment' || github.event.issue.pull_request))
+      (github.event_name == 'issue_comment' && github.event.issue.pull_request &&
+        github.event.comment.user.type == 'User' && !contains(github.event.comment.body, '🤖') &&
+        contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)) ||
+      (github.event.pull_request.head.repo.full_name == github.repository && (
+        contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'),
+          github.event.comment.author_association || github.event.review.author_association) ||
+        contains(fromJSON('["claude[bot]", "mark-brannan-agent[bot]", "github-advanced-security[bot]"]'),
+          github.event.comment.user.login || github.event.review.user.login)))
     uses: mark-brannan/.github/.github/workflows/claude-review.yml@main
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
