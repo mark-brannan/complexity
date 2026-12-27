@@ -6,3 +6,6 @@ heading is the UTC stamp, so `agent_decisions.md#<stamp>` links one entry.
 
 ### 20261226t184925z
 - The local check replays our own modules with leanchecker; lake check, which replays Mathlib's imports too and refuses every sorry, is behind a flag. Known sorries are listed in known-sorries.txt and pass. Undo: make --lake-check the default in scripts/check.py ([#2](https://github.com/mark-brannan/complexity/pull/2))
+
+### 20261227t095023z
+- Merge label on complexity pull 6 (item 14b, parent 1798309630c97bf00346d0) as the agent App: two informational Refuto CI jobs outside ci-gate, inside the item 14 brief, CI green, pr-blockers clear, one deferred should-finding disclosed; the guard's reason (label under the user's login) held and is now met Undo: remove the merge label before the queue merges it, or revert the merge commit ([#6](https://github.com/mark-brannan/complexity/pull/6))
