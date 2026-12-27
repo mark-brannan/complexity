@@ -56,7 +56,7 @@ here.
 | ℕ | naturals | the whole numbers 0, 1, 2, … | `\N` |
 | ℤ | integers | the whole numbers, negatives included | `\Z` |
 | ℝ | reals | the real numbers, every point on the line | `\R` |
-| ℝ≥0∞ | extended nonnegative reals | the real numbers from 0 up, with infinity | `ENNReal` |
+| ℝ≥0∞ | extended nonnegative reals | the real numbers from 0 up, with infinity | `\ennreal` |
 | ℂ | complexes | the complex numbers, every point in the plane | `\C` |
 | ∞ | infinity | without end | `\infty` |
 
@@ -79,12 +79,13 @@ here.
 | ∫ | integral | the integral of; "the area under" when values are ≥ 0 | `\integral` |
 | ↦ | maps to | is sent to | `\mapsto` |
 | 𝓝 a | neighbourhood filter | the points near a | `\nhds` |
-| 𝓝[≠] a | punctured neighbourhood | the points near a, but not a itself | `\nhds` then `[≠]` |
+| 𝓝[≠] a | punctured neighbourhood | the points near a, but not a itself | `\nhds[\ne]` |
 | ⊤ | top | the largest possible value, often "infinite" | `\top` |
 | ▷ | left-end marker | the mark at the start of a Turing machine's tape | `\rhd` |
 
-Raised and lowered marks: xⁿ or `x ^ n` is "x to the n". A low number, as in
-x₂, is only a label. The ⁰ in AC⁰ is part of the name: "A C zero".
+Raised and lowered marks: xⁿ or `x ^ n` is "x to the n". A low number on a variable, as in
+x₂, is usually only a label; in log₂ it is the base, and in Σ₂ or Π₂ it counts the alternating
+quantifier blocks. The ⁰ in AC⁰ is part of the name: "A C zero".
 
 ## Growth rates
 
@@ -100,7 +101,7 @@ ignoring constant factors.
 | Θ(f) | big theta | grows at the same rate as f |
 
 So 2^o(n) is **sub-exponential**: the exponent itself grows slower than n.
-`f =O g` in Lean is "f is O(g)"; that `=` is not equality.
+`f =O[atTop] g` in Lean is "f is O(g)" for large n (`atTop`); that `=` is not equality.
 
 ## Greek letters
 
