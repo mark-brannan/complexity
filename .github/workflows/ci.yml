@@ -30,6 +30,20 @@ jobs:
         with:
           lake-package-directory: walkthrough
 
+  # The root package. Mathlib comes prebuilt from its own cache; a GitHub
+  # cache of `.lake` would add gigabytes to save and restore.
+  complexity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+          use-github-cache: false
+
   # Refuses to call an empty PR green.
   nonempty:
     permissions:
@@ -46,7 +60,7 @@ jobs:
 
   # The single required status check, reported as "ci-gate / gate".
   ci-gate:
-    needs: [lean, nonempty, pr-title]
+    needs: [lean, complexity, nonempty, pr-title]
     if: always()
     permissions: {}
     uses: mark-brannan/.github/.github/workflows/ci-gate.yml@main
