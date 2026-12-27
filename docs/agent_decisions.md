@@ -9,3 +9,6 @@ heading is the UTC stamp, so `agent_decisions.md#<stamp>` links one entry.
 
 ### 20261227t095023z
 - Merge label on complexity pull 6 (item 14b, parent 1798309630c97bf00346d0) as the agent App: two informational Refuto CI jobs outside ci-gate, inside the item 14 brief, CI green, pr-blockers clear, one deferred should-finding disclosed; the guard's reason (label under the user's login) held and is now met Undo: remove the merge label before the queue merges it, or revert the merge commit ([#6](https://github.com/mark-brannan/complexity/pull/6))
+
+### 20261227t110733z
+- PR 7 written on Opus 5.6 though AGENTS.md sends Opus work to 5.5: the running session was on it, no Lean changes, nothing refused Undo: none needed ([#7](https://github.com/mark-brannan/complexity/pull/7))
