@@ -18,3 +18,6 @@ first build.
   solve. Leave them open unless asked.
 - A new Lake package gets its own build in `.github/workflows/ci.yml`.
 - Every change lands by PR, titled `area: summary`.
+- Work that would run on Opus runs on Opus 5.5 or, judiciously, on Fable. Ask
+  for `claude-opus-5-5` by id: plain `opus` can resolve to a later version.
+  Opus 5.6 has refused this kind of work; a refusal is never retried on it.
