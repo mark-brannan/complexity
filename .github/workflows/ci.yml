@@ -58,6 +58,25 @@ jobs:
     with:
       conventional: false
 
+  # Refuto's mechanical search on the theorems a PR changes, posted as one
+  # comment per package and replaced on each push. It informs and never
+  # blocks, so it stays out of ci-gate's needs. One job per Lake package.
+  refuto:
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: mark-brannan/.github/.github/workflows/refuto.yml@main
+    with:
+      package: .
+
+  refuto-walkthrough:
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: mark-brannan/.github/.github/workflows/refuto.yml@main
+    with:
+      package: walkthrough
+
   # The single required status check, reported as "ci-gate / gate".
   ci-gate:
     needs: [lean, complexity, nonempty, pr-title]
