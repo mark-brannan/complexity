@@ -16,7 +16,7 @@ here.
 | P ⊆ NP ∩ coNP | Everything in P is also in both NP and coNP. |
 | NEXP ⊄ ACC⁰ | Something in NEXP is not in ACC⁰. |
 | DTIME(n) ⊊ NTIME(n) | Everything in DTIME(n) is in NTIME(n), and NTIME(n) has more besides. |
-| If ETH is false, then for every ε > 0, 3SAT is in time 2^(εn) | If the exponential time hypothesis is false, then however small a positive ε you name, 3SAT can be solved in about 2^(εn) steps. |
+| If ETH is false, then for every ε > 0, 3SAT is in time 2^(εn) | If the exponential time hypothesis fails, 3SAT runs in about 2^(εn) steps for any ε > 0, however small. |
 | `¬∃ n : ℕ, m = 2 * n` | There is no natural number n for which m is 2n. So m is not even. |
 | `fun n ↦ 2 ^ n` | The function that takes n to 2 to the n. |
 
@@ -29,10 +29,11 @@ here.
 | ¬ | negation | it is not the case that | `\not` |
 | ∧ | conjunction | and | `\and` |
 | ∨ | disjunction | or (one, the other, or both) | `\or` |
-| → | implication; also function arrow, limit | *between statements:* if … then … · *between types:* takes a … and gives a … · *in a limit:* approaches | `\r` |
-| ← | left arrow | *in a Lean `do` block:* gets its value from · *in `rw`:* use the equation right to left | `\l` |
+| → | implication; also function arrow, limit | *between statements:* if … then …; *between types:* takes a … and gives a …; *in a limit:* approaches | `\r` |
+| ← | left arrow | *in a Lean `do` block:* gets its value from; *in `rw`:* use the equation right to left | `\l` |
 | ↔ | biconditional, "iff" | exactly when | `\iff` |
-| ⊢ | turnstile | *in Lean's goal view:* still to prove · *in logic:* proves | `\goal` |
+| ⊢ | turnstile | *in Lean's goal view:* still to prove; *in logic:* proves | `\goal` |
+| · | centre dot | *in `(· * 10)`:* the slot the argument fills; *opening a tactic line:* now for this goal | `\.` |
 
 ## Sets and classes
 
@@ -70,7 +71,7 @@ here.
 | ≤ , ≥ | at most, at least | is at most , is at least | `\le` , `\ge` |
 | ≤ₚ | polynomial-time reducibility | is no harder than, up to a polynomial-time translation | `\le` then `\_p` |
 | ≈ | approximately equal | is about | `\approx` |
-| × | multiplication sign | times | `\x` |
+| × | multiplication sign; also product type | *between numbers:* times; *between types:* a pair of a … and a … | `\x` |
 | − | minus sign | minus | plain `-` |
 | √ | square root | the square root of | `\sqrt` |
 | ⌊x⌋ | floor | x rounded down | `\clL` , `\clR` |
