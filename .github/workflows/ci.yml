@@ -1,7 +1,7 @@
 name: CI
 
-# Every gating job fans into `ci-gate`, so the ruleset requires one context:
-# `ci-gate / gate`. Add a job here, then add it to the gate's `needs`.
+# Every gating job here fans into `ci-gate / gate`. The ruleset requires that
+# context and the two in secret-scan.yml. Add a job, then add it to `needs`.
 
 on:
   pull_request:
