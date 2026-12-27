@@ -9,7 +9,8 @@ For each package, in order:
            nothing for the next step to see
   axioms   every declaration rests on Lean's three standard axioms only; one that
            rests on `sorry` must be listed in known-sorries.txt. Every .lean file
-           of the library must be imported by it, or it would go unchecked
+           of the library, or beside its root module, must be imported by it,
+           or it would go unchecked
   listed   comparator.json, where Refuto reads its targets, names every theorem
   kernel   `leanchecker` replays the package's own modules through Lean's kernel
   refuto   mechanical search for contradictory hypotheses and, for an open
@@ -85,7 +86,7 @@ def audit(where, lib):
     if not modules:
         raise Failed(f"found no modules in {lib}")
     files = {".".join(f.relative_to(where).with_suffix("").parts)
-             for f in (where / lib).rglob("*.lean")}
+             for f in [*where.glob("*.lean"), *(where / lib).rglob("*.lean")]}
     if unimported := sorted(files - set(modules)):
         raise Failed(f"not imported by {lib}, so not checked: {', '.join(unimported)}")
     return modules, theorems, axioms
