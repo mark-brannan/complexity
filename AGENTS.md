@@ -1,15 +1,29 @@
 # AGENTS.md
 
-Complexity theory in Lean 4. So far, one package: `walkthrough/`, a first tour
-of Lean that ends at Boolean circuits.
+Complexity theory in Lean 4. Two Lake packages:
+
+- the root, `complexity`: the `Complexity` library (`Complexity.lean`), built on
+  Mathlib.
+- `walkthrough/`: a first tour of Lean that ends at Boolean circuits.
 
 ## Commands
 
+From the repository root:
+
 ```bash
-cd walkthrough && lake build   # checks every proof
+lake exe cache get             # root package: fetch prebuilt Mathlib
+lake build                     # root package: checks every proof
+(cd walkthrough && lake build) # walkthrough: checks every proof
+scripts/check.py               # local checks, both packages
+scripts/check.py complexity    # local checks, root package only
 ```
 
-`walkthrough/lean-toolchain` pins the Lean version; `elan` installs it on the
+`scripts/check.py` builds, audits axioms against `known-sorries.txt`, checks
+that `comparator.json` names every theorem, replays the proofs through Lean's
+kernel and searches for refutations. It needs `elan`, `uv`, `bubblewrap` and
+`git`; its docstring has the details.
+
+Each package's `lean-toolchain` pins its Lean version; `elan` installs it on the
 first build.
 
 ## Rules
