@@ -88,7 +88,8 @@ def audit(where, lib):
     files = {".".join(f.relative_to(where).with_suffix("").parts)
              for f in [*where.glob("*.lean"), *(where / lib).rglob("*.lean")]}
     if unimported := sorted(files - set(modules)):
-        raise Failed(f"not imported by {lib}, so not checked: {', '.join(unimported)}")
+        raise Failed(f"outside {lib}, so not checked; move it under {lib}/ and import it: "
+                     f"{', '.join(unimported)}")
     return modules, theorems, axioms
 
 
