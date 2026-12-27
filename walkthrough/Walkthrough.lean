@@ -32,7 +32,7 @@ theorem double_eq (n : Nat) : double n = 2 * n := by
 
 -- 6. Your turn. Replace each `sorry` (a hole, marked with a warning).
 theorem ex1 : double 10 = 20 := by
-  sorry  -- temporary: exercises the Refuto job; reverted before merge
+  sorry
 
 theorem ex2 (p q : Prop) (hp : p) (hq : q) : p ∧ q := by
   sorry  -- try `constructor`, then look at the two goals
