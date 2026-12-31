@@ -49,6 +49,8 @@ here.
 | ∪ | union | or in; "A or B or both" | `\cup` |
 | ⋃ | indexed union | in at least one of | `\U` |
 | ∅ | empty set | the set with nothing in it | `\empty` |
+| ⊔ | join, supremum | *between subspaces:* the span of both; *between numbers:* the larger of | `\sup` |
+| ⨆ i ∈ t | indexed join, indexed supremum | *of subspaces:* the span of all the … for i in t | `\supr` |
 
 ## Kinds of number
 
@@ -72,10 +74,14 @@ here.
 | ≤ₚ | polynomial-time reducibility | is no harder than, up to a polynomial-time translation | `\le` then `\_p` |
 | ≈ | approximately equal | is about | `\approx` |
 | × | multiplication sign; also product type | *between numbers:* times; *between types:* a pair of a … and a … | `\x` |
+| →ₗ[K] | linear map | *between vector spaces over K:* a linear map from … to … | `\r` then `\_l` |
 | − | minus sign | minus | plain `-` |
 | √ | square root | the square root of | `\sqrt` |
 | ⌊x⌋ | floor | x rounded down | `\clL` , `\clR` |
 | ⌊x⌋₊ | natural-number floor | x rounded down, or 0 if x is negative | then `\_+` |
+| ⌈x⌉₊ | natural-number ceiling | x rounded up, or 0 if x is negative | `\lceil` , `\rceil` then `\_+` |
+| x⁻¹ | inverse | one over x; in Lean `0⁻¹` is 0 | `\inv` |
+| `#t` | cardinality of a finite set | the number of things in t | plain `#` |
 | ∑ (or Σ) | summation | the sum of … over … | `\sum` |
 | ∫ | integral | the integral of; "the area under" when values are ≥ 0 | `\integral` |
 | ↦ | maps to | is sent to | `\mapsto` |
@@ -116,10 +122,12 @@ are common uses, not fixed ones.
 | δ | delta | a small positive number, as in 2^(δn); a Turing machine's rule for its next move | `\de` |
 | ε | epsilon | a positive number, as small as you like | `\e` |
 | ζ | zeta | the Riemann zeta function | `\ze` |
+| ι | iota | an index type: the labels of a family, as in B i for i : ι | `\iota` |
 | Λ | capital lambda | the von Mangoldt function: log p at a power of a prime p, otherwise 0 | `\L` |
 | π | pi | 3.14159… | `\pi` |
 | Π | capital pi | in Π₂, a statement shaped "for every … there is …" | `\P` |
 | ρ | rho | a zero of the zeta function | `\rh` |
+| τ | tau | a threshold share, as in "all but a share τ" | `\tau` |
 | Σ | capital sigma | a sum; in Σ₂, "there is … such that for every …"; in Σ*, all strings over the alphabet Σ | `\S` |
 | φ | phi | a logical formula, as in "is φ satisfiable?" | `\ph` |
 | Φ | capital phi | a function, or a formula | `\GF` |
