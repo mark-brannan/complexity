@@ -73,7 +73,7 @@ HERE = Path(os.path.realpath(__file__)).parent
 sys.path[:0] = [os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "lib"),
                 os.path.expanduser("~/.claude/lib")]  # lib/libpath.py
 import atomic  # noqa: E402
-import config  # noqa: E402
+import lean_config  # noqa: E402
 import gitrun  # noqa: E402
 import jsonl  # noqa: E402
 import state  # noqa: E402
@@ -407,8 +407,8 @@ def main(argv=None):
     ap.add_argument("--json", action="store_true", help="show: the record as JSON")
     a = ap.parse_args(argv)
     try:
-        cfg = dict(config.get(f"records.{a.record}"))
-    except config.ConfigError as e:
+        cfg = dict(lean_config.get(f"records.{a.record}"))
+    except lean_config.ConfigError as e:
         ap.error(str(e))
     root = state.state_repo()
     if not root:
@@ -442,5 +442,5 @@ def main(argv=None):
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except config.ConfigError as e:
+    except lean_config.ConfigError as e:
         sys.exit(f"{NAME}: {e}")

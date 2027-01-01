@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Tests for prose-to-lean. Run: python3 bin/prose-to-lean.test.py
+# Tests for prose-to-lean. Run: python3 tools/bin/prose-to-lean.test.py
 # A fake claude stands in for every model call, a fake lake for Lean and a fake
 # Refuto for the search, so nothing leaves the machine. LeanScreenTest alone runs
 # Lean, the screen's parse, inside the real sandbox; it is skipped where bwrap or

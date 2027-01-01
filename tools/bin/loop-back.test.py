@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Tests for loop-back. Run: python3 bin/loop-back.test.py
+# Tests for loop-back. Run: python3 tools/bin/loop-back.test.py
 # A fake claude stands in for the model, so no call leaves the machine. Every
 # reading, finding, run and refusal here is invented.
 import importlib.machinery
@@ -87,7 +87,7 @@ class Case(unittest.TestCase):
             "queues": {"book": {"entries": ["state/book/seeds"], "dir": "state/book/queue"}},
             "plan": {"week_usd": 100, "shares": {"book": 10}},
             "limits": {"loop_back": {"usd_per_call": 1, "seconds_per_call": 60, "chars": 60000}}}
-        patch = mock.patch.object(lb.config, "load", lambda *a: self.cfg)
+        patch = mock.patch.object(lb.lean_config.config, "load", lambda *a: self.cfg)
         patch.start()
         self.addCleanup(patch.stop)
 

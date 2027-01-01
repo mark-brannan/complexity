@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Tests for statement-record. Run: python3 bin/statement-record.test.py
+# Tests for statement-record. Run: python3 tools/bin/statement-record.test.py
 # A fake lake stands in for Lean, and every package, check and reading is
 # invented here. LeanTest runs the real Lean, and is skipped without one.
 import importlib.machinery
@@ -91,7 +91,7 @@ class Case(unittest.TestCase):
         os.environ.pop("FAKE_BUILD", None)
         self.cfg = {"records": {"book": {"repo": str(self.repo), "refuto_runs": str(self.runs), "prose": ["state/seeds"],
                                          "read": "state/read", "dir": "state/record"}}}
-        patch = mock.patch.object(sr.config, "load", lambda *a: self.cfg)
+        patch = mock.patch.object(sr.lean_config.config, "load", lambda *a: self.cfg)
         patch.start()
         self.addCleanup(patch.stop)
 

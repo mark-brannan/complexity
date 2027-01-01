@@ -44,6 +44,28 @@ jobs:
           use-mathlib-cache: true
           use-github-cache: false
 
+  # The Lean tools' suites. The tools import shared files from ~/.claude/lib,
+  # which is mark-brannan/claude; here that is a pinned commit, so a push to its
+  # main never runs here unreviewed. Bump it when a tool needs a newer one.
+  # Cost per push: one job, one single-commit fetch. Tests that need Lean or the
+  # sandbox skip themselves here and run on a machine that has both.
+  tools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check out claude
+        env:
+          CLAUDE_SHA: bca79d92d93bebe4ae0069470112df9fda81e966
+        run: |
+          set -euo pipefail
+          git init -q "$HOME/.claude"
+          git -C "$HOME/.claude" fetch -q --depth 1 https://github.com/mark-brannan/claude "$CLAUDE_SHA"
+          git -C "$HOME/.claude" checkout -q FETCH_HEAD
+      - run: python3 ~/.claude/bin/run-suites -j 4 tools/bin/*.test.py tools/lib/*.test.py
+
   # Refuses to call an empty PR green.
   nonempty:
     permissions:
@@ -93,7 +115,7 @@ jobs:
 
   # The single required status check, reported as "ci-gate / gate".
   ci-gate:
-    needs: [lean, complexity, nonempty, pr-title]
+    needs: [lean, complexity, tools, nonempty, pr-title]
     if: always()
     permissions: {}
     uses: mark-brannan/.github/.github/workflows/ci-gate.yml@main

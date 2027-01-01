@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Tests for lean_source.py. Run: python3 lib/lean_source.test.py
+# Tests for lean_source.py. Run: python3 tools/lib/lean_source.test.py
 # The proof here is made up. RealTest reads the real one, and is skipped unless
 # bin/back-translate or bin/next-statement has fetched it on this machine.
 import gzip
@@ -13,7 +13,7 @@ from pathlib import Path
 from unittest import mock
 
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parent), os.path.expanduser("~/.claude/lib")]
 import lean_source as ls  # noqa: E402
 
 BASE = '''/-! A file. -/
@@ -90,7 +90,7 @@ def made(d, reviews=(), out=("Base", "Top"), index=INDEX):
     for i, r in enumerate(reviews):
         (atlas / f"reviews/{i}.json").write_text(json.dumps(r))
     at = {"repo": "o/lean", "commit": "c" * 40, "src": "src", "index_repo": "o/atlas", "index_commit": "d" * 40, "skip": ["Skipped"]}
-    with mock.patch.object(ls.config, "get", lambda key: at), mock.patch.object(ls, "fetched", lambda repo, _: src if repo == "o/lean" else atlas):
+    with mock.patch.object(ls.lean_config, "get", lambda key: at), mock.patch.object(ls, "fetched", lambda repo, _: src if repo == "o/lean" else atlas):
         return ls.Proof("made")
 
 
@@ -253,7 +253,7 @@ LANDAU = {
 
 
 def cached():
-    at = ls.config.get("proofs.grh-lean")
+    at = ls.lean_config.get("proofs.grh-lean")
     base = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "lean-source"
     return all((base / f"{at[r].replace('/', '--')}@{at[c]}").is_dir() for r, c in (("repo", "commit"), ("index_repo", "index_commit")))
 

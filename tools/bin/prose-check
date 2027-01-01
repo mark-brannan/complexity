@@ -72,7 +72,7 @@ sys.dont_write_bytecode = True
 sys.path[:0] = [os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "lib"),
                 os.path.expanduser("~/.claude/lib")]  # lib/libpath.py
 import atomic  # noqa: E402
-import config  # noqa: E402
+import lean_config  # noqa: E402
 import headless  # noqa: E402
 import jsonl  # noqa: E402
 import when  # noqa: E402
@@ -114,7 +114,7 @@ def prompt():
     told = re.sub(r"\A\s*<!--.*?-->\s*", "", PROMPT.read_text(encoding="utf-8"), flags=re.S)
     asked = dict(QUESTION.findall(told))
     if not asked:
-        raise config.ConfigError(f"{PROMPT} asks nothing: no heading in it is `## key: question`")
+        raise lean_config.ConfigError(f"{PROMPT} asks nothing: no heading in it is `## key: question`")
     return told, asked
 
 
@@ -160,7 +160,7 @@ def opened(e, calls, seen):
 def ask(system, text, a, target):
     """(the reply, its cost, what the session opened) from a fresh session.
     Refused at the first sign of a refusal, with the session stopped; Unchecked for anything else."""
-    lim, calls, seen = config.get("limits.prose_check"), {}, {"summary": set(), "search": set()}
+    lim, calls, seen = lean_config.get("limits.prose_check"), {}, {"summary": set(), "search": set()}
     reply, usd = headless.stream(system, text, target, claude=os.environ.get("PROSE_CHECK_CLAUDE", "claude"), model=a.model,
                                  effort=a.effort, lim=lim, what=NAME, refused=Refused, failed=Unchecked,
                                  tools=WEB if a.web else "", turns=lim["web_turns"] if a.web else 1,
@@ -260,7 +260,7 @@ def checked(path, a, told, asked, keep):
         raise Unchecked("it is empty")
     file, page = kept(path, keep)
     refused = refusal_record(file.parent, text)
-    said, cut = handed(text, config.get("limits.prose_check")["text_chars"], a.web)
+    said, cut = handed(text, lean_config.get("limits.prose_check")["text_chars"], a.web)
     sha, by, past = digest(told + "\0" + said), f"{a.model} {a.effort}", findings(file)
     if past and (past[-1]["sha"], past[-1]["by"]) == (sha, by) and not a.again:
         return past, True
@@ -488,5 +488,5 @@ def main(argv=None):
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except config.ConfigError as e:
+    except lean_config.ConfigError as e:
         sys.exit(f"{NAME}: {e}")

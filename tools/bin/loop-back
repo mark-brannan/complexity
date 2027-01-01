@@ -82,7 +82,7 @@ HERE = Path(os.path.realpath(__file__)).parent
 sys.path[:0] = [os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "lib"),
                 os.path.expanduser("~/.claude/lib")]  # lib/libpath.py
 import atomic  # noqa: E402
-import config  # noqa: E402
+import lean_config  # noqa: E402
 import headless  # noqa: E402
 import jsonl  # noqa: E402
 import refusals  # noqa: E402
@@ -96,15 +96,18 @@ MODEL = "claude-opus-5-5"
 RED = ("medium", "high")  # prose-check's risks that count as red
 
 
-def tool(name):
-    """A sibling tool of bin/ as a module, so its own reading of its files is the one used here."""
-    spec = importlib.util.spec_from_loader(name, importlib.machinery.SourceFileLoader(name, str(HERE / name)))
+CLAUDE_BIN = Path(os.path.expanduser("~/.claude/bin"))  # of mark-brannan/claude, whose lib/ these tools share
+
+
+def tool(name, folder=HERE):
+    """A tool of bin/, or of folder, as a module, so its own reading of its files is the one used here."""
+    spec = importlib.util.spec_from_loader(name, importlib.machinery.SourceFileLoader(name, str(folder / name)))
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     return m
 
 
-sr, pq = tool("statement-record"), tool("priced-queue")
+sr, pq = tool("statement-record"), tool("priced-queue", CLAUDE_BIN)
 pc = sr.pc
 
 
@@ -125,11 +128,11 @@ class Loop:
     """One loop's settings, its folders made absolute."""
 
     def __init__(self, name):
-        cfg, root = config.get(f"loops.{name}"), state.state_repo()
+        cfg, root = lean_config.get(f"loops.{name}"), state.state_repo()
         if not root:
-            raise config.ConfigError("no state repo on this machine")
+            raise lean_config.ConfigError("no state repo on this machine")
         try:
-            rec, self.record_name = config.get(f"records.{cfg['record']}"), cfg["record"]
+            rec, self.record_name = lean_config.get(f"records.{cfg['record']}"), cfg["record"]
             self.name, self.root, self.queue = name, Path(root), cfg["queue"]
             self.seeds, self.dir = self.root / cfg["seeds"], self.root / cfg["dir"]
             self.most, self.days = int(cfg["seeds_per_run"]), float(cfg["days"])
@@ -141,7 +144,7 @@ class Loop:
             self.kept = [self.root / rec["back_translation"]] if rec.get("back_translation") else \
                 [where / "back-translation" for _, where, _ in sr.packages(self.repo)]
         except (KeyError, TypeError, ValueError) as e:
-            raise config.ConfigError(f"loops.{name} or the record it names is not usable: {type(e).__name__}: {e}") from e
+            raise lean_config.ConfigError(f"loops.{name} or the record it names is not usable: {type(e).__name__}: {e}") from e
         self.repo_name = sr.repo_name(self.repo) if self.repo.is_dir() else self.repo.name
 
     def statement(self, target):
@@ -200,7 +203,7 @@ def prompts():
     parts = re.split(r"^# (Seeds|Week)\n", told, flags=re.M)
     got = {k: v.strip() for k, v in zip(parts[1::2], parts[2::2])}
     if sorted(got) != ["Seeds", "Week"]:
-        raise config.ConfigError(f"{PROMPT} needs a `# Seeds` and a `# Week` section")
+        raise lean_config.ConfigError(f"{PROMPT} needs a `# Seeds` and a `# Week` section")
     return got
 
 
@@ -209,7 +212,7 @@ def ask(system, text, a, target):
     """(the reply, its cost) from a fresh session with no tools. Refused at the
     first sign of a refusal, with the session stopped; Failed for anything else."""
     return headless.stream(system, text, target, claude=os.environ.get("LOOP_BACK_CLAUDE", "claude"), model=a.model,
-                           effort=a.effort, lim=config.get("limits.loop_back"), what=NAME, refused=Refused, failed=Failed)
+                           effort=a.effort, lim=lean_config.get("limits.loop_back"), what=NAME, refused=Refused, failed=Failed)
 
 
 # ------------------------------------------------------------------- seeds
@@ -302,7 +305,7 @@ def seeds(loop, a):
     if not new:
         print(f"No read-back since the last call: no seed. Read in {', '.join(map(loop.shown, loop.kept)) or 'no folder'}.")
         return 0
-    text, taken = seed_text(loop, new, config.get("limits.loop_back")["chars"])
+    text, taken = seed_text(loop, new, lean_config.get("limits.loop_back")["chars"])
     left = len(new) - len(taken)
     if a.dry_run:
         print(f"{len(taken)} read-backs would be handed over, {left} left for a later call; nothing sent or written.\n\n{text}")
@@ -376,7 +379,7 @@ def gathered(loop, since, now, carried=()):
                                   "flags": [f"{f.get('kind')}: {f.get('why')}" for f in c.get("flags") or []]})
     try:
         runs = pq.Queue(loop.queue).runs()
-    except (config.ConfigError, pq.Unranked):
+    except (lean_config.ConfigError, pq.Unranked):
         runs = {}
     red["runs"] = sorted(({"entry": k, "ts": r["ts"], "usd": r.get("usd"), "found": r.get("found"), "done": bool(r.get("done"))}
                           for k, rows in runs.items() for r in rows if stamped_since(r.get("ts"), since)), key=lambda r: r["ts"])
@@ -525,7 +528,7 @@ def week(loop, a):
         last_page = (loop.root / before["page"]).read_text(encoding="utf-8") if before else ""
     except OSError:
         last_page = ""
-    text, cut = week_text(red, last_page, config.get("limits.loop_back")["chars"])
+    text, cut = week_text(red, last_page, lean_config.get("limits.loop_back")["chars"])
     head = [f"# In red: {when.stamp(since)[:10]} to {today}",
             f"Everything in the {loop.name} loop that went wrong since the last page, and what repeats. `{NAME} week` wrote it, "
             "and it changes nothing: a change it proposes to a prompt or a check waits for a person and a pull request.",
@@ -580,7 +583,7 @@ def main(argv=None):
         ap.error("--again goes with week")
     try:
         loop = Loop(a.loop)
-    except config.ConfigError as e:
+    except lean_config.ConfigError as e:
         ap.error(str(e))
     return seeds(loop, a) if a.command == "seeds" else week(loop, a)
 
@@ -588,5 +591,5 @@ def main(argv=None):
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except config.ConfigError as e:
+    except lean_config.ConfigError as e:
         sys.exit(f"{NAME}: {e}")

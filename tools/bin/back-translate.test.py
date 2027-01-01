@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Tests for back-translate. Run: python3 bin/back-translate.test.py
+# Tests for back-translate. Run: python3 tools/bin/back-translate.test.py
 # A fake claude stands in for the model and a fake lake for Lean, so no call
 # leaves the machine. LeanTest runs the real Lean, and is skipped without one.
 import gzip
@@ -321,7 +321,7 @@ class RunTest(unittest.TestCase):
                     f.unlink()
 
     def test_flags_past_the_cap_are_unchecked(self):
-        most = bt.config.get("limits.back_translate_check")["flags"]
+        most = bt.lean_config.get("limits.back_translate_check")["flags"]
         os.environ["FAKE_ALOUD"] = "So.\n" + "".join(f"FLAG false: at {n}\n" for n in range(most + 2)) + f"FLAGS {most + 2}"
         out = self.run_main("Book:three")[1]
         self.assertEqual(len(self.handed()), 2 + most)
@@ -442,8 +442,8 @@ class RunTest(unittest.TestCase):
                        "odd": {"module": "More", "line": 3, "step": "a", "uses": ["three"]}}, f)
         (src / "src/More.lean").write_text("import Book\n\n-- THE USE\ntheorem odd : True := by\n  have := three\n  trivial\n")
         at = {"repo": "someone/book", "commit": "c" * 40, "src": "src", "index_repo": "someone/atlas", "index_commit": "d" * 40, "keep": "state/kept"}
-        real = bt.config.get
-        for target, new in ((bt.lean_source.config, {"get": lambda key, *a: {"proofs": {"book": at}, "proofs.book": at, "proofs.book.keep": at["keep"]}.get(
+        real = bt.lean_config.get
+        for target, new in ((bt.lean_source.lean_config, {"get": lambda key, *a: {"proofs": {"book": at}, "proofs.book": at, "proofs.book.keep": at["keep"]}.get(
                 key) or real(key, *a)}), (bt.lean_source, {"fetched": lambda repo, commit: src if repo == "someone/book" else atlas})):
             patch = mock.patch.multiple(target, **new)
             patch.start()

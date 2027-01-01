@@ -25,7 +25,7 @@ import tempfile
 from collections import defaultdict
 from pathlib import Path
 
-import config
+import lean_config
 import state
 
 DECLARATIONS, OUT, REVIEWS = "data/declarations.json.gz", "data/out-for-review.json", "reviews"
@@ -335,8 +335,8 @@ def fetched(repo, commit):
 def names():
     """The proofs config.json has."""
     try:
-        return [k for k, v in config.get("proofs").items() if isinstance(v, dict)]
-    except config.ConfigError:
+        return [k for k, v in lean_config.get("proofs").items() if isinstance(v, dict)]
+    except lean_config.ConfigError:
         return []
 
 
@@ -344,14 +344,14 @@ def kept_in(proof):
     """The state-repo folder a proof's readings are kept in."""
     if not (repo := state.state_repo()):
         raise Missing("the state repo is not here to keep readings in; name a folder with --keep")
-    return Path(repo) / config.get(f"proofs.{proof}.keep")
+    return Path(repo) / lean_config.get(f"proofs.{proof}.keep")
 
 
 class Proof:
     """One of config.json `proofs`, its files and its index."""
 
     def __init__(self, name):
-        self.name, self.at = name, config.get(f"proofs.{name}")
+        self.name, self.at = name, lean_config.get(f"proofs.{name}")
         self.src = fetched(self.at["repo"], self.at["commit"]) / self.at["src"]
         self.atlas = fetched(self.at["index_repo"], self.at["index_commit"])
         with gzip.open(self.atlas / DECLARATIONS, "rt", encoding="utf-8") as f:

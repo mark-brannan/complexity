@@ -62,7 +62,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path[:0] = [os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "lib"),
                 os.path.expanduser("~/.claude/lib")]  # lib/libpath.py
-import config  # noqa: E402
+import lean_config  # noqa: E402
 import memfloor  # noqa: E402
 
 NAME = "outside-proof"
@@ -469,7 +469,7 @@ def main(argv=None):
     module, _, name = a.target.partition(":")
     base = Path(os.path.realpath(a.work))
     work = work_folder(base, a.url, a.commit)
-    lim = config.get("limits.outside_proof")
+    lim = lean_config.get("limits.outside_proof")
     print(f"## {bt.code(name)}, an outside proof\n", flush=True)
     try:
         if missing := [x for x in ("bwrap", "git", "elan") if not shutil.which(x)]:
@@ -503,5 +503,5 @@ def main(argv=None):
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except config.ConfigError as e:
+    except lean_config.ConfigError as e:
         sys.exit(f"{NAME}: {e}")

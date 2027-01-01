@@ -87,7 +87,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path[:0] = [os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "lib"),
                 os.path.expanduser("~/.claude/lib")]  # lib/libpath.py
-import config  # noqa: E402
+import lean_config  # noqa: E402
 import headless  # noqa: E402
 import jsonl  # noqa: E402
 import lean_source  # noqa: E402
@@ -188,7 +188,7 @@ def read_lean(root, module, name):
 
 def users(sources, module, name):
     """What uses a declaration of a project on disk, by its name in the source text."""
-    lim = config.get("limits.back_translate")
+    lim = lean_config.get("limits.back_translate")
     return lean_source.users_in(sources, module, name, lim["users"], lim["users_chars"])
 
 
@@ -204,7 +204,7 @@ proof_named = functools.cache(lean_source.Proof)
 
 def read_source(proof, module, name):
     """read_lean's answer for a statement of a published proof, from its source text."""
-    lim, at = config.get("limits.back_translate"), proof_named(proof)
+    lim, at = lean_config.get("limits.back_translate"), proof_named(proof)
     return {**at.read(module, name, lim["rests_chars"]), "used_by": at.users(name, lim["users"], lim["users_chars"])}
 
 
@@ -262,7 +262,7 @@ def ask(system, text, a, target, name=NAME, limits="limits.back_translate"):
     first sign of a refusal, with the session stopped; Unread for anything else.
     name and limits let another tool (bin/prose-to-lean) log and cap its own calls."""
     return headless.stream(system, text, target, claude=os.environ.get("BACK_TRANSLATE_CLAUDE", "claude"), model=a.model,
-                           effort=a.effort, lim=config.get(limits), what=name, refused=Refused, failed=Unread,
+                           effort=a.effort, lim=lean_config.get(limits), what=name, refused=Refused, failed=Unread,
                            errors=None, root=a.root)
 
 
@@ -315,7 +315,7 @@ def checked(flags, system, text, a, target):
     each flag put to a fresh session with text, the Lean and the comments, between marker lines whose code the
     text's author cannot know, so nothing in it can close them. One it gives no answer on stands, unchecked."""
     stand, dropped, usd, no = [], [], 0.0, None
-    most = config.get("limits.back_translate_check")["flags"]
+    most = lean_config.get("limits.back_translate_check")["flags"]
     for n, f in enumerate(flags):
         why = "an earlier check was refused" if no else f"past the {most} checked a reading" if n >= most else ""
         if not why:
@@ -340,7 +340,7 @@ def reading(got, target, claim, rows, sha, a):
     t = got["target"]
     old = [f"- {f['kind']}: {f['why']}" for r in rows if r["sha"] != sha for f in r["flags"]]
     file = whole(t)
-    fits = len(file) <= config.get("limits.back_translate")["file_chars"]
+    fits = len(file) <= lean_config.get("limits.back_translate")["file_chars"]
     around = f"# The whole file it is in\n{file}" if fits else f"# The comment its file opens with\n{heading(t)}"
     lean = "\n\n".join([handed(got, False), uses(got), around, f"# The claim it is meant to capture\n{claim or '(none given; go by the comments)'}"])
     more = [f"# The first reader's words\n{words}", lean]
@@ -557,5 +557,5 @@ def main(argv=None):
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except config.ConfigError as e:
+    except lean_config.ConfigError as e:
         sys.exit(f"{NAME}: {e}")

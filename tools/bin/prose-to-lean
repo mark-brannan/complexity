@@ -88,7 +88,7 @@ sys.path[:0] = [os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", 
 import libpath  # noqa: E402
 
 bt = libpath.load(HERE / "back-translate")
-config = bt.config
+lean_config = bt.lean_config
 op = libpath.load(HERE / "outside-proof")
 
 NAME = "prose-to-lean"
@@ -277,7 +277,7 @@ def listing(root, module, text):
     path, data = root / relpath(module), text.encode("utf-8")
     if path.read_bytes() != data:
         raise Stop(f"{relpath(module)} is not the text that was screened")
-    seconds = config.get(LIMITS)["screen_seconds"]
+    seconds = lean_config.get(LIMITS)["screen_seconds"]
     try:
         setup = bt.lake(root, "setup-file", str(path), seconds=seconds)
         said = next((ln for ln in reversed(setup.stdout.splitlines()) if ln.startswith("{")), "")
@@ -523,7 +523,7 @@ def named(target, code, theorem):
 
 
 def build(root):
-    p = bt.lake(root, "build", seconds=config.get(LIMITS)["build_seconds"])
+    p = bt.lake(root, "build", seconds=lean_config.get(LIMITS)["build_seconds"])
     out = p.stdout + p.stderr
     return p.returncode == 0, out
 
@@ -543,7 +543,7 @@ def errors(out):
 
 def refuto_start(root, module, theorem):
     cmd = json.loads(os.environ["PROSE_TO_LEAN_REFUTO"]) if os.environ.get("PROSE_TO_LEAN_REFUTO") else REFUTO
-    lim = config.get(LIMITS)
+    lim = lean_config.get(LIMITS)
     cache = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / NAME
     (cache / "runs").mkdir(parents=True, exist_ok=True)
     # Refuto wants a run folder that does not exist yet: one inside a fresh one.
@@ -571,7 +571,7 @@ def refuto_end(r, kill=False):
     try:
         if kill:
             os.killpg(p.pid, 9)
-        left = config.get(LIMITS)["refuto_wall_seconds"] - (time.monotonic() - r["started"])
+        left = lean_config.get(LIMITS)["refuto_wall_seconds"] - (time.monotonic() - r["started"])
         p.wait(timeout=max(left, 1))
         code = p.returncode
     except subprocess.TimeoutExpired:
@@ -615,7 +615,7 @@ def prompt(part):
 def attempt(told, change, a, log):
     """One version that builds: (theorem, code, what Lean says), after at most
     build_fixes fixes. Stop when none builds."""
-    fixes = config.get(LIMITS)["build_fixes"]
+    fixes = lean_config.get(LIMITS)["build_fixes"]
     request = told
     for n in range(fixes + 1):
         reply, usd = bt.ask(prompt("Write"), request, a.asker, a.module, name=NAME, limits=LIMITS)
@@ -655,7 +655,7 @@ def run(a, prose, glossary, change):
         told += "\n\n# Glossary entries for terms it uses\n" + "\n\n".join(glossary)
     log = {"usd": 0.0, "builds": [], "faults": [], "versions": []}
     keep = a.root / "back-translation"
-    request, repairs = told, config.get(LIMITS)["repairs"]
+    request, repairs = told, lean_config.get(LIMITS)["repairs"]
     while True:
         theorem, code, got = attempt(request, change, a, log)
         target = f"{a.module}:{theorem}"
@@ -723,9 +723,9 @@ def body(a, prose, glossary_named, missing, log):
         first = (f"🤖 Nothing needed: {name} is stated in Lean from the prose below, {proof}. A reader who saw only the Lean "
                  "read it back as the same claim.")
     rows = [("build", f"ok, {proof}"),
-            ("Refuto", f"{v['refuto']['said']}, {config.get(LIMITS)['refuto_search_seconds']} s a search"),
+            ("Refuto", f"{v['refuto']['said']}, {lean_config.get(LIMITS)['refuto_search_seconds']} s a search"),
             ("back-translation", "the same claim" if v["compare"]["same"] else f"{v['compare']['said']}: FLAGGED"),
-            ("repairs", f"{log['repairs']} of {config.get(LIMITS)['repairs']}")]
+            ("repairs", f"{log['repairs']} of {lean_config.get(LIMITS)['repairs']}")]
     out = [first, "\n".join("> " + bt.plain(ln) for ln in prose.splitlines()), bt.fence(v["got"]["target"]["signature"]),
            "| Check | Result |\n| -- | -- |\n" + "\n".join(f"| {k} | {bt.quote(r)} |" for k, r in rows)]
     if v["compare"]["diffs"]:
@@ -884,5 +884,5 @@ def main(argv=None):
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except config.ConfigError as e:
+    except lean_config.ConfigError as e:
         sys.exit(f"{NAME}: {e}")

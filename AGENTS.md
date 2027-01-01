@@ -26,6 +26,20 @@ kernel and searches for refutations. It needs `elan`, `uv`, `bubblewrap` and
 Each package's `lean-toolchain` pins its Lean version; `elan` installs it on the
 first build.
 
+## Tools
+
+`tools/` holds the programs that write, read back and check Lean statements;
+each one's header says what it does. They import shared files from
+`~/.claude/lib`, a checkout of
+[mark-brannan/claude](https://github.com/mark-brannan/claude), so they run only
+where that is installed. Their caps are in `tools/config.json`. They keep that
+repository's licence, AGPL-3.0 (`tools/LICENSE`); the rest of this repository is
+under `LICENSE`.
+
+```bash
+python3 ~/.claude/bin/run-suites --limit 180 tools/bin/*.test.py tools/lib/*.test.py
+```
+
 ## Rules
 
 - The `sorry`s in `walkthrough/Walkthrough.lean` are exercises for a person to

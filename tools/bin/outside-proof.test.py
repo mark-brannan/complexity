@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Tests for outside-proof. Run: python3 bin/outside-proof.test.py
+# Tests for outside-proof. Run: python3 tools/bin/outside-proof.test.py
 # Nothing leaves the machine and no model is called: git fetches from a folder,
 # and the sandbox, Lean and claude are fakes. SandboxTest runs the real sandbox
 # and the real Lean on a hostile proof, and is skipped where either is missing.
@@ -226,8 +226,8 @@ class AuditTest(Folder):
             (tools / name).chmod(0o755)
         os.environ["PATH"] = f"{tools}:{os.environ['PATH']}"
         self.limits = dict(LIMITS)
-        real = op.config.get
-        self.patch(op.config, "get", lambda key: self.limits if key == "limits.outside_proof" else real(key))
+        real = op.lean_config.get
+        self.patch(op.lean_config, "get", lambda key: self.limits if key == "limits.outside_proof" else real(key))
         self.patch(op, "fetch", self.fetch)
         self.patch(op.os, "sched_setaffinity", lambda *_: None)
 

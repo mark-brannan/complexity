@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Tests for next-statement. Run: python3 bin/next-statement.test.py
+# Tests for next-statement. Run: python3 tools/bin/next-statement.test.py
 # The order itself is lib/lean_source.test.py's.
 import importlib.machinery
 import importlib.util

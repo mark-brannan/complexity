@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Tests for prose-check. Run: python3 bin/prose-check.test.py
+# Tests for prose-check. Run: python3 tools/bin/prose-check.test.py
 # A fake claude stands in for the model, so no call leaves the machine. What the
 # real model makes of planted faults is `prose-check trial lib/prose_check_trial`.
 import importlib.machinery
@@ -135,7 +135,7 @@ class RunTest(unittest.TestCase):
         self.addCleanup(lambda: (os.environ.clear(), os.environ.update(old)))
         os.environ.update(CLAUDE_STATE_REPO=str(self.state), HOME=str(r), PROSE_CHECK_CLAUDE=str(tool), FAKE_DIR=str(self.calls),
                           FAKE_REPLY=reply())
-        patch = mock.patch.object(pc.config, "load", lambda *a: CONFIG)
+        patch = mock.patch.object(pc.lean_config.config, "load", lambda *a: CONFIG)
         patch.start()
         self.addCleanup(patch.stop)
 
@@ -523,7 +523,7 @@ class RunTest(unittest.TestCase):
             os.environ["FAKE_REPLY"] = reply()  # the answers to the questions it used to ask
             self.assertEqual(self.run_main("check", self.heron, "--again")[0], 1)
             other.write_text("No question here.\n")
-            with self.assertRaisesRegex(pc.config.ConfigError, "asks nothing"):
+            with self.assertRaisesRegex(pc.lean_config.ConfigError, "asks nothing"):
                 self.run_main("check", self.heron)
 
     def test_usage(self):
