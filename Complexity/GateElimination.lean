@@ -1,7 +1,7 @@
 /-!
 # Gate elimination: the local facts, checked by enumeration
 
-The 3n − d lower bound of Demenkov and Kulikov for affine dispersers (ECCC
+The 3n − o(n) lower bound of Demenkov and Kulikov for affine dispersers (ECCC
 TR11-026) is a gate-elimination argument. Each step picks the first gate `P`, in
 topological order, that is not an XOR gate of out-degree one, applies one
 substitution, and counts the gates and inputs that leave the circuit. The measure
@@ -37,6 +37,11 @@ def ap (g : Gate) : Bool → Bool → Bool
 def all : List Gate :=
   [false, true].flatMap fun a => [false, true].flatMap fun b =>
     [false, true].flatMap fun c => [false, true].map fun d => ⟨a, b, c, d⟩
+
+/-- Every gate is in `all`, so a fact checked over `all` holds of every gate. -/
+theorem mem_all : ∀ g : Gate, g ∈ all := by
+  intro ⟨a, b, c, d⟩
+  cases a <;> cases b <;> cases c <;> cases d <;> decide
 
 /-- The gate's value depends on its first input. -/
 def usesLeft (g : Gate) : Bool := g.ap false false != g.ap true false || g.ap false true != g.ap true true
@@ -89,7 +94,8 @@ a negation. So every successor of a gate made constant, and every other gate fed
 by a fixed input, leaves the circuit. -/
 theorem constant_input_degenerate :
     ∀ g ∈ Gate.all, ∀ c : Bool,
-      (∀ b, g.ap c b = g.ap c false) ∨ (∀ b, g.ap c b = b) ∨ (∀ b, g.ap c b = !b) := by
+      ((∀ b, g.ap c b = g.ap c false) ∨ (∀ b, g.ap c b = b) ∨ (∀ b, g.ap c b = !b)) ∧
+      ((∀ a, g.ap a c = g.ap false c) ∨ (∀ a, g.ap a c = a) ∨ (∀ a, g.ap a c = !a)) := by
   decide
 
 /-- Case 2.2.2 as a pattern: `P` is AND-type on `xi`, `xj`; its only successor `Q`
@@ -145,7 +151,7 @@ end Leaf
 /-- Each leaf cuts gates plus inputs by at least 4, the count the 3n − d bound
 needs. This checks the arithmetic only: that the counted gates are distinct and
 do leave the circuit rests on the facts above and on the prose of the paper. -/
-theorem leaf_cut : ∀ l ∈ Leaf.all, 4 ≤ l.gatesRemoved + l.inputsRemoved := by
-  decide
+theorem leaf_cut : ∀ l : Leaf, 4 ≤ l.gatesRemoved + l.inputsRemoved := by
+  intro l; cases l <;> decide
 
 end Complexity.GateElimination
