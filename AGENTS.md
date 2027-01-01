@@ -33,8 +33,7 @@ each one's header says what it does. They import shared files from
 `~/.claude/lib`, a checkout of
 [mark-brannan/claude](https://github.com/mark-brannan/claude), so they run only
 where that is installed. Their caps are in `tools/config.json`. They keep that
-repository's licence, AGPL-3.0 (`tools/LICENSE`); the rest of this repository is
-under `LICENSE`.
+repository's licences, which `LICENSE` names.
 
 ```bash
 python3 ~/.claude/bin/run-suites --limit 180 tools/bin/*.test.py tools/lib/*.test.py
