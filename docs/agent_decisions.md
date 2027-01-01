@@ -18,3 +18,6 @@ heading is the UTC stamp, so `agent_decisions.md#<stamp>` links one entry.
 
 ### 20270101t084940z
 - records stays in claude's config.json, because project-dashboard reads it too Undo: move the key to tools/config.json ([#11](https://github.com/mark-brannan/complexity/pull/11))
+
+### 20270101t084945z
+- complexity's CI pins the claude commit by hand Undo: change CLAUDE_SHA in ci.yml ([#11](https://github.com/mark-brannan/complexity/pull/11))
