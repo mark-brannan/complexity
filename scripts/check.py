@@ -14,7 +14,9 @@ For each package, in order:
   listed   comparator.json, where Refuto reads its targets, names every theorem
   kernel   `leanchecker` replays the package's own modules through Lean's kernel
   refuto   mechanical search for contradictory hypotheses and, for an open
-           statement, a counterexample; calls no model
+           statement, a counterexample; calls no model. Refuto's sandbox sees
+           the package read-only, so with an open statement over Mathlib, Lake
+           first checks all of Mathlib here, where it can write its .hash files
 
 --lake-check adds `lake check` to the kernel step: a sandboxed rebuild that also
 replays everything imported. With Mathlib that takes minutes, so it is off by
@@ -63,10 +65,13 @@ def known_sorries(package):
     return {name for pkg, name in pairs if pkg == package}
 
 
+def uses_mathlib(where):
+    return '"mathlib"' in (where / "lakefile.toml").read_text()
+
+
 def build(where):
     mathlib = where / ".lake/packages/mathlib"
-    if '"mathlib"' in (where / "lakefile.toml").read_text() and not (
-            mathlib / ".lake/build/lib/lean/Mathlib.olean").exists():
+    if uses_mathlib(where) and not (mathlib / ".lake/build/lib/lean/Mathlib.olean").exists():
         must(["lake", "exe", "cache", "get"], where)
     out = must(["lake", "build"], where)
     warned = r"^warning: (.+?):(\d+):(\d+): declaration uses .sorry."
@@ -123,7 +128,13 @@ def check_kernel(where, modules, sorries, lake_check):
     return "ok by leanchecker and `lake check`"
 
 
-def check_refuto(package, where):
+def check_refuto(package, where, sorries):
+    if sorries and uses_mathlib(where):
+        # For an open statement over Mathlib, Refuto asks Lake this same question in its sandbox.
+        # Lake answers by reading a .hash file beside each build file and writes any that is
+        # missing, which the sandbox's read-only mount refuses: Refuto then stops with no verdict.
+        # Asked here first, Lake writes them. Its answer is Refuto's to judge, so it is not read.
+        run(["lake", "build", "--no-build", "+Mathlib:olean"], where)
     record = CACHE / "runs" / f"{package}-{time.strftime('%Y%m%dT%H%M%S')}-{os.getpid()}"
     env = {"REFUTO_STAGE0_RUNTIME": "bwrap", "REFUTO_STAGE0_WORK": str(CACHE / "refuto")}
     (CACHE / "runs").mkdir(parents=True, exist_ok=True)
@@ -146,7 +157,7 @@ def check(package, lake_check):
              ("listed", lambda: check_listed(where, state["theorems"])),
              ("kernel", lambda: check_kernel(where, state["modules"], state["sorries"],
                                             lake_check)),
-             ("refuto", lambda: check_refuto(package, where))]
+             ("refuto", lambda: check_refuto(package, where, state["sorries"]))]
     print(package, flush=True)
     for name, step in steps:
         start = time.monotonic()
