@@ -1,4 +1,5 @@
 import Mathlib.Data.Fintype.BigOperators
+import Complexity.GateElimination
 
 namespace Complexity
 
