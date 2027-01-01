@@ -12,3 +12,6 @@ heading is the UTC stamp, so `agent_decisions.md#<stamp>` links one entry.
 
 ### 20261227t110733z
 - PR 7 written on Opus 5.6 though AGENTS.md sends Opus work to 5.5: the running session was on it, no Lean changes, nothing refused Undo: none needed ([#7](https://github.com/mark-brannan/complexity/pull/7))
+
+### 20270101t084933z
+- the moved Lean tools keep AGPL-3.0 under tools/LICENSE Undo: delete tools/LICENSE and the AGENTS.md sentence ([#11](https://github.com/mark-brannan/complexity/pull/11))
