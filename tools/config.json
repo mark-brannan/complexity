@@ -1,0 +1,113 @@
+{
+  "limits": {
+    "source": "every cap and default budget the Lean tools use, so none is a number in code or prose: a flag sets one run, this file the default. pencil lists the values no one has measured",
+    "pencil": [
+      "back_translate.usd_per_call",
+      "back_translate.seconds_per_call",
+      "back_translate.file_chars",
+      "back_translate.rests_chars",
+      "back_translate.users",
+      "back_translate.users_chars",
+      "back_translate_check.usd_per_call",
+      "back_translate_check.seconds_per_call",
+      "back_translate_check.flags",
+      "prose_check.usd_per_call",
+      "prose_check.seconds_per_call",
+      "prose_check.text_chars",
+      "prose_check.web_usd_per_call",
+      "prose_check.web_turns",
+      "prose_to_lean.usd_per_call",
+      "prose_to_lean.seconds_per_call",
+      "prose_to_lean.build_fixes",
+      "prose_to_lean.repairs",
+      "prose_to_lean.build_seconds",
+      "prose_to_lean.screen_seconds",
+      "prose_to_lean.refuto_search_seconds",
+      "prose_to_lean.refuto_wall_seconds",
+      "prose_to_lean.refuto_jobs",
+      "loop_back.usd_per_call",
+      "loop_back.seconds_per_call",
+      "loop_back.chars"
+    ],
+    "back_translate": {
+      "source": "bin/back-translate's caps: money and clock for each of its two calls a statement, the longest Lean file handed whole to the second, how much of the definitions under a statement read from source is shown, and how many of the declarations that use one are shown to the second, in how many characters together; pencil",
+      "usd_per_call": 1,
+      "seconds_per_call": 600,
+      "file_chars": 40000,
+      "rests_chars": 40000,
+      "users": 5,
+      "users_chars": 12000
+    },
+    "back_translate_check": {
+      "source": "bin/back-translate's caps on its second check of a flag, one call a flag: money and clock for each, and how many flags of one reading are checked; the rest are printed unchecked; pencil, set over 48 measured calls of $0.02 to $0.09 and 3 to 18 s",
+      "usd_per_call": 0.25,
+      "seconds_per_call": 120,
+      "flags": 5
+    },
+    "outside_proof": {
+      "source": "bin/outside-proof's caps on building and checking a proof someone else published: one clock over all of it, the cores it may use, the available memory under which it stops itself, and how often it looks",
+      "seconds": 1800,
+      "cores": 4,
+      "mem_available_floor_gb": 2,
+      "poll_seconds": 1
+    },
+    "prose_to_lean": {
+      "source": "bin/prose-to-lean's caps, all pencil: money and clock for each call it makes itself (the writer, the comparison; back-translate's readings keep their own), how many times the writer may fix a version that does not build, how many repairs a mismatch gets before the statement lands flagged, the clock for a lake build, the clock for each of the screen's two Lean calls (Lake's setup of the file, Lean's parse of it), and Refuto's time a search, its time in all, and its cores",
+      "usd_per_call": 1,
+      "seconds_per_call": 600,
+      "build_fixes": 3,
+      "repairs": 2,
+      "build_seconds": 1200,
+      "screen_seconds": 300,
+      "refuto_search_seconds": 60,
+      "refuto_wall_seconds": 1200,
+      "refuto_jobs": 4
+    },
+    "prose_check": {
+      "source": "bin/prose-check's caps on its one call a text; all pencil. text_chars is how much of a text is read before it is cut, and the cut is said. The web_ ones apply with --web, when the session may search and fetch: its money, and how many turns it gets to do so before it must answer",
+      "usd_per_call": 1,
+      "seconds_per_call": 600,
+      "text_chars": 20000,
+      "web_usd_per_call": 2,
+      "web_turns": 12
+    },
+    "loop_back": {
+      "source": "bin/loop-back's caps on its one call a step, seeds or week; all pencil. chars is how much the session reads: read-backs past it wait for the next seeds call, and a week's text is cut there, the cut said",
+      "usd_per_call": 1,
+      "seconds_per_call": 600,
+      "chars": 60000
+    }
+  },
+  "proofs": {
+    "source": "the published proofs bin/back-translate and bin/next-statement read one statement at a time from source text, by name, never built and never run: repo is the Lean at a commit and src its source root; index_repo holds, at index_commit, an index of the declarations and the register of reviews, in the Riemann Proof Atlas's layout; keep is the state-repo folder the readings go in; skip lists modules next-statement passes over",
+    "grh-lean": {
+      "repo": "lsernau/grh-lean",
+      "commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+      "src": "grh/src",
+      "index_repo": "ahmadhassant/riemann-proof-atlas",
+      "index_commit": "ece5284d4fb8b399877ccb276fbf02176e030b0b",
+      "keep": "state/complexity/back-translation/grh-lean",
+      "skip": [
+        "New.Reduction.Zeros.Criterion"
+      ]
+    }
+  },
+  "loops": {
+    "source": "what bin/loop-back feeds back, by name. record is a key of records and queue a key of queues: where the read-backs, the checks and the runs are. seeds and dir are inside the state repo: the folder new seeds are written to, and the tool's own folder (what it has read, the weekly pages, its refusals). seeds_per_run caps the seeds one call writes, so the queue does not flood; days is how long a weekly page stands; refusals_of names the tools whose refusals are the loop's. seeds_per_run and days are pencil",
+    "complexity": {
+      "record": "complexity",
+      "queue": "complexity",
+      "seeds": "state/complexity/seeds",
+      "dir": "state/complexity/loop-back",
+      "seeds_per_run": 2,
+      "days": 7,
+      "refusals_of": [
+        "back-translate",
+        "prose-check",
+        "priced-queue",
+        "paced-run",
+        "loop-back"
+      ]
+    }
+  }
+}
