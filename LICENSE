@@ -4,3 +4,7 @@ All rights reserved.
 
 No licence is granted to use, copy, modify or distribute any part of this
 repository. Being able to read it here does not grant one.
+
+The files under tools/ are the exception: Markdown there is under
+tools/LICENSE-CC-BY-SA, everything else there under tools/LICENSE
+(AGPL-3.0-or-later).
