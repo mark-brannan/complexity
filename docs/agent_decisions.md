@@ -15,3 +15,6 @@ heading is the UTC stamp, so `agent_decisions.md#<stamp>` links one entry.
 
 ### 20270101t084933z
 - the moved Lean tools keep AGPL-3.0 under tools/LICENSE Undo: delete tools/LICENSE and the AGENTS.md sentence ([#11](https://github.com/mark-brannan/complexity/pull/11))
+
+### 20270101t084940z
+- records stays in claude's config.json, because project-dashboard reads it too Undo: move the key to tools/config.json ([#11](https://github.com/mark-brannan/complexity/pull/11))
