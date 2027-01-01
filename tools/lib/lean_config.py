@@ -11,7 +11,8 @@ OWN = (str(Path(__file__).resolve().parent.parent / "config.json"),)
 
 
 def get(key):
-    """The value at a dotted key; ConfigError when neither file has it."""
+    """The value at a dotted key; ConfigError when neither file has it, or the tools' own cannot be read."""
+    config.load(OWN)
     try:
         return config.get(key, OWN)
     except ConfigError:

@@ -34,6 +34,15 @@ class GetTest(unittest.TestCase):
         with self.assertRaises(lean_config.ConfigError):
             lean_config.get("limits.c")
 
+    def test_an_own_file_that_is_broken_or_missing_is_an_error_not_the_shared_value(self):
+        for text in ("{ broken", None):
+            with self.subTest(text=text), tempfile.TemporaryDirectory() as d:
+                own = Path(d) / "own.json"
+                if text:
+                    own.write_text(text)
+                with mock.patch.object(lean_config, "OWN", (str(own),)), self.assertRaises(lean_config.ConfigError):
+                    lean_config.get("limits.b")
+
 
 class ShippedTest(unittest.TestCase):
     def test_every_loop_names_a_record_and_a_queue_the_shared_config_has(self):
