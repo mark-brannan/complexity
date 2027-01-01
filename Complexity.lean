@@ -1,3 +1,4 @@
+import Complexity.GreedySpan
 import Mathlib.Data.Fintype.BigOperators
 
 namespace Complexity
