@@ -4,7 +4,7 @@ Replace this file whole to ask others: the tool reads the questions off the
 `## key: question` headings below and names none of them itself. Two things a
 replacement keeps: every question is asked so that `yes` is the bad answer, and
 the reply is the JSON object described at the end. This comment is not sent.
-`prose-check trial lib/prose_check_trial` measures a replacement before it is
+`prose-check trial tools/lib/prose_check_trial` measures a replacement before it is
 trusted; its cases name the keys they plant a fault for.
 -->
 You screen reasoning that has not been made formal yet: a short speculative note someone wants taken up, or the prose an earlier run left behind. Other checks come after you and cost more. Your job is to find the cheap reasons the text would waste that effort, and to say plainly when you find none.
