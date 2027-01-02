@@ -17,8 +17,8 @@ namespace Complexity.GateElimination
 
 /-- A tree of XOR-type gates over inputs named by `ι`. `leaf j` is the input
 `j`; `node c l r` is one gate, computing `l ⊕ r ⊕ c`, so `c` tells XOR from
-XNOR. Being a tree, each gate feeds exactly one gate. One input may sit at
-several leaves. -/
+XNOR. Being a tree, each gate but the root feeds exactly one gate. One input
+may sit at several leaves. -/
 inductive XorTree (ι : Type) where
   | leaf : ι → XorTree ι
   | node : Bool → XorTree ι → XorTree ι → XorTree ι
