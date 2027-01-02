@@ -1,5 +1,7 @@
 import Complexity.GreedySpan
 import Mathlib.Data.Fintype.BigOperators
+import Complexity.GateElimination
+import Complexity.XorTree
 
 namespace Complexity
 
