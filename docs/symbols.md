@@ -121,6 +121,7 @@ are common uses, not fixed ones.
 | δ | delta | a small positive number, as in 2^(δn); a Turing machine's rule for its next move | `\de` |
 | ε | epsilon | a positive number, as small as you like | `\e` |
 | ζ | zeta | the Riemann zeta function | `\ze` |
+| ι | iota | an index type: the set of names that something, such as a circuit's inputs, is labelled by | `\io` |
 | Λ | capital lambda | the von Mangoldt function: log p at a power of a prime p, otherwise 0 | `\L` |
 | π | pi | 3.14159… | `\pi` |
 | Π | capital pi | in Π₂, a statement shaped "for every … there is …" | `\P` |
