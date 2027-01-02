@@ -3,6 +3,7 @@
   "solution_module": "Complexity",
   "theorem_names": [
     "Complexity.card_boolean_functions",
+    "Complexity.GateElimination.Gate.mem_all",
     "Complexity.GateElimination.gate_kinds_count",
     "Complexity.GateElimination.andType_iff_form",
     "Complexity.GateElimination.andType_killable",
