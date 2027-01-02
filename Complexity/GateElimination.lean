@@ -9,8 +9,9 @@ is gates plus inputs still in use, and each step must cut it by at least 4.
 
 This file checks, over every two-input gate, the local Boolean facts each case
 of that step rests on, by `decide`. It does not model circuits with fan-out:
-which gates are distinct, that a gate made constant is not the output, and the
-XOR-tree lemma are stated in prose below and are not checked here.
+which gates are distinct, and that a gate made constant is not the output, are
+stated in prose below and are not checked here. The XOR-tree lemma is proved in
+`Complexity/XorTree.lean`, for a tree taken alone.
 -/
 
 namespace Complexity.GateElimination
