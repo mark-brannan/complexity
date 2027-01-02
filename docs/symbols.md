@@ -37,6 +37,8 @@ here.
 | ↔ | biconditional, "iff" | exactly when | `\iff` |
 | ⊢ | turnstile | *in Lean's goal view:* still to prove; *in logic:* proves | `\goal` |
 | · | centre dot | *in `(· * 10)`:* the slot the argument fills; *opening a tactic line:* now for this goal | `\.` |
+| `<;>` | tactic sequencing on all goals | *between two tactics:* then, on every goal the first one leaves, | typed as is |
+| `?_` | placeholder goal | *in `refine`:* this part is proved afterwards, as a goal of its own | typed as is |
 
 ## Sets and classes
 
