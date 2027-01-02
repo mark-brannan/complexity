@@ -34,6 +34,7 @@ here.
 | ⊕, `^^` | exclusive or, XOR | *on two bits:* one or the other but not both; `a ^^ b` is Lean's XOR of two `Bool`s | `\oplus`; `^^` is typed as is |
 | `&&`, `\|\|`, `!`, `==`, `!=` | Boolean and, or, not, equal, not-equal | *on `Bool` values, computed rather than stated:* and, or, not, is the same as, differs from | typed as is |
 | ⟨ … ⟩ | anonymous constructor | *in Lean:* the value built from these parts, in the order its fields are declared | `\<` … `\>` |
+| ↥ | coercion to a type | *in Lean, before a subspace:* the elements of; can be read as nothing | `\u-\|` |
 | ↔ | biconditional, "iff" | exactly when | `\iff` |
 | ⊢ | turnstile | *in Lean's goal view:* still to prove; *in logic:* proves | `\goal` |
 | · | centre dot | *in `(· * 10)`:* the slot the argument fills; *opening a tactic line:* now for this goal | `\.` |
@@ -93,6 +94,7 @@ here.
 | 𝓝 a | neighbourhood filter | the points near a | `\nhds` |
 | 𝓝[≠] a | punctured neighbourhood | the points near a, but not a itself | `\nhds[\ne]` |
 | ⊤ | top | the largest possible value, often "infinite" | `\top` |
+| ⊥ | bottom | the smallest possible value; *of subspaces:* the zero subspace | `\bot` |
 | ▷ | left-end marker | the mark at the start of a Turing machine's tape | `\rhd` |
 
 Raised and lowered marks: xⁿ or `x ^ n` is "x to the n". A low number on a variable, as in
@@ -127,7 +129,7 @@ are common uses, not fixed ones.
 | δ | delta | a small positive number, as in 2^(δn); a Turing machine's rule for its next move | `\de` |
 | ε | epsilon | a positive number, as small as you like | `\e` |
 | ζ | zeta | the Riemann zeta function | `\ze` |
-| ι | iota | an index type: the set of names that something, such as a circuit's inputs or the labels of a family (B i for i : ι), is labelled by | `\iota` |
+| ι | iota | an index type: the set of names that something, such as a circuit's inputs or the maps B i, is labelled by | `\iota` |
 | Λ | capital lambda | the von Mangoldt function: log p at a power of a prime p, otherwise 0 | `\L` |
 | π | pi | 3.14159… | `\pi` |
 | Π | capital pi | in Π₂, a statement shaped "for every … there is …" | `\P` |
