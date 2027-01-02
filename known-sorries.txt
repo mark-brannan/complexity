@@ -3,4 +3,3 @@
 walkthrough ex1
 walkthrough ex2
 walkthrough ex3
-complexity Complexity.HasGreedyGain.exists_card_le_and_codim_le

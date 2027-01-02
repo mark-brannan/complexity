@@ -2,6 +2,8 @@
   "challenge_module": "Complexity",
   "solution_module": "Complexity",
   "theorem_names": ["Complexity.card_boolean_functions",
+                    "Complexity.HasGreedyGain.exists_step",
+                    "Complexity.HasGreedyGain.exists_card_le_and_codim_le_max",
                     "Complexity.HasGreedyGain.exists_card_le_and_codim_le"],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }
