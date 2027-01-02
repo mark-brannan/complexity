@@ -31,9 +31,14 @@ here.
 | ∨ | disjunction | or (one, the other, or both) | `\or` |
 | → | implication; also function arrow, limit | *between statements:* if … then …; *between types:* takes a … and gives a …; *in a limit:* approaches | `\r` |
 | ← | left arrow | *in a Lean `do` block:* gets its value from; *in `rw`:* use the equation right to left | `\l` |
+| ⊕, `^^` | exclusive or, XOR | *on two bits:* one or the other but not both; `a ^^ b` is Lean's XOR of two `Bool`s | `\oplus`; `^^` is typed as is |
+| `&&`, `\|\|`, `!`, `==`, `!=` | Boolean and, or, not, equal, not-equal | *on `Bool` values, computed rather than stated:* and, or, not, is the same as, differs from | typed as is |
+| ⟨ … ⟩ | anonymous constructor | *in Lean:* the value built from these parts, in the order its fields are declared | `\<` … `\>` |
 | ↔ | biconditional, "iff" | exactly when | `\iff` |
 | ⊢ | turnstile | *in Lean's goal view:* still to prove; *in logic:* proves | `\goal` |
 | · | centre dot | *in `(· * 10)`:* the slot the argument fills; *opening a tactic line:* now for this goal | `\.` |
+| `<;>` | tactic sequencing on all goals | *between two tactics:* then, on every goal the first one leaves, | typed as is |
+| `?_` | placeholder goal | *in `refine`:* this part is proved afterwards, as a goal of its own | typed as is |
 
 ## Sets and classes
 
@@ -116,6 +121,7 @@ are common uses, not fixed ones.
 | δ | delta | a small positive number, as in 2^(δn); a Turing machine's rule for its next move | `\de` |
 | ε | epsilon | a positive number, as small as you like | `\e` |
 | ζ | zeta | the Riemann zeta function | `\ze` |
+| ι | iota | an index type: the set of names that something, such as a circuit's inputs, is labelled by | `\io` |
 | Λ | capital lambda | the von Mangoldt function: log p at a power of a prime p, otherwise 0 | `\L` |
 | π | pi | 3.14159… | `\pi` |
 | Π | capital pi | in Π₂, a statement shaped "for every … there is …" | `\P` |
