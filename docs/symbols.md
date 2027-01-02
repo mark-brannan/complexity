@@ -34,6 +34,7 @@ here.
 | ⊕, `^^` | exclusive or, XOR | *on two bits:* one or the other but not both; `a ^^ b` is Lean's XOR of two `Bool`s | `\oplus`; `^^` is typed as is |
 | `&&`, `\|\|`, `!`, `==`, `!=` | Boolean and, or, not, equal, not-equal | *on `Bool` values, computed rather than stated:* and, or, not, is the same as, differs from | typed as is |
 | ⟨ … ⟩ | anonymous constructor | *in Lean:* the value built from these parts, in the order its fields are declared | `\<` … `\>` |
+| ↥ | coercion to a type | *in Lean, before a subspace:* the elements of; can be read as nothing | `\u-\|` |
 | ↔ | biconditional, "iff" | exactly when | `\iff` |
 | ⊢ | turnstile | *in Lean's goal view:* still to prove; *in logic:* proves | `\goal` |
 | · | centre dot | *in `(· * 10)`:* the slot the argument fills; *opening a tactic line:* now for this goal | `\.` |
@@ -54,6 +55,8 @@ here.
 | ∪ | union | or in; "A or B or both" | `\cup` |
 | ⋃ | indexed union | in at least one of | `\U` |
 | ∅ | empty set | the set with nothing in it | `\empty` |
+| ⊔ | join, supremum | *between subspaces:* the span of both; *between numbers:* the larger of | `\sup` |
+| ⨆ i ∈ t | indexed join, indexed supremum | *of subspaces:* the span of all the … for i in t | `\supr` |
 
 ## Kinds of number
 
@@ -77,16 +80,21 @@ here.
 | ≤ₚ | polynomial-time reducibility | is no harder than, up to a polynomial-time translation | `\le` then `\_p` |
 | ≈ | approximately equal | is about | `\approx` |
 | × | multiplication sign; also product type | *between numbers:* times; *between types:* a pair of a … and a … | `\x` |
+| →ₗ[K] | linear map | *between vector spaces over K:* a linear map from … to … | `\r` then `\_l` |
 | − | minus sign | minus | plain `-` |
 | √ | square root | the square root of | `\sqrt` |
 | ⌊x⌋ | floor | x rounded down | `\clL` , `\clR` |
 | ⌊x⌋₊ | natural-number floor | x rounded down, or 0 if x is negative | then `\_+` |
+| ⌈x⌉₊ | natural-number ceiling | x rounded up, or 0 if x is negative | `\lceil` , `\rceil` then `\_+` |
+| x⁻¹ | inverse | one over x; in Lean `0⁻¹` is 0 | `\inv` |
+| `#t` | cardinality of a finite set | the number of things in t | plain `#` |
 | ∑ (or Σ) | summation | the sum of … over … | `\sum` |
 | ∫ | integral | the integral of; "the area under" when values are ≥ 0 | `\integral` |
 | ↦ | maps to | is sent to | `\mapsto` |
 | 𝓝 a | neighbourhood filter | the points near a | `\nhds` |
 | 𝓝[≠] a | punctured neighbourhood | the points near a, but not a itself | `\nhds[\ne]` |
 | ⊤ | top | the largest possible value, often "infinite" | `\top` |
+| ⊥ | bottom | the smallest possible value; *of subspaces:* the zero subspace | `\bot` |
 | ▷ | left-end marker | the mark at the start of a Turing machine's tape | `\rhd` |
 
 Raised and lowered marks: xⁿ or `x ^ n` is "x to the n". A low number on a variable, as in
@@ -121,11 +129,12 @@ are common uses, not fixed ones.
 | δ | delta | a small positive number, as in 2^(δn); a Turing machine's rule for its next move | `\de` |
 | ε | epsilon | a positive number, as small as you like | `\e` |
 | ζ | zeta | the Riemann zeta function | `\ze` |
-| ι | iota | an index type: the set of names that something, such as a circuit's inputs, is labelled by | `\io` |
+| ι | iota | an index type: the set of names that something, such as a circuit's inputs or the maps B i, is labelled by | `\iota` |
 | Λ | capital lambda | the von Mangoldt function: log p at a power of a prime p, otherwise 0 | `\L` |
 | π | pi | 3.14159… | `\pi` |
 | Π | capital pi | in Π₂, a statement shaped "for every … there is …" | `\P` |
 | ρ | rho | a zero of the zeta function | `\rh` |
+| τ | tau | a threshold share, as in "all but a share τ" | `\tau` |
 | Σ | capital sigma | a sum; in Σ₂, "there is … such that for every …"; in Σ*, all strings over the alphabet Σ | `\S` |
 | φ | phi | a logical formula, as in "is φ satisfiable?" | `\ph` |
 | Φ | capital phi | a function, or a formula | `\GF` |
